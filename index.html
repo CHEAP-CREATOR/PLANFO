@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore planets, moons, and the wonders of our solar system.">
+  <title>PLANET — A World Beyond</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="space-audio.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="space-audio-control">
+    <button class="space-audio-toggle" id="spaceAudioToggle" type="button" aria-label="Enable synthesized space audio" aria-pressed="false">
+      <span class="space-audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="spaceAudioLabel">Space audio off</span>
+    </button>
+    <span class="space-audio-status" id="spaceAudioStatus" aria-live="polite">Sound is off.</span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Planet home">
+      <span class="brand-mark"><span></span></span>
+      <span>PLANET</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="active" href="#discover">Discover</a>
+      <a href="#planets">Planets</a>
+      <a href="#moon-atlas">Moon atlas</a>
+      <a href="#beyond">Beyond Solar System</a>
+      <a href="#mission-log">Mission log</a>
+      <a href="#missions">Missions</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+
+    <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="discover">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Explore the solar system</p>
+        <h1>Beyond<br><em>Earth.</em></h1>
+        <p class="hero-description">Discover worlds of fire and ice, giants of swirling storm, and the quiet mysteries of the deep unknown.</p>
+        <a class="explore-button" href="#planets">
+          <span>Explore planets</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="orbital-stage" aria-label="Earth illustration">
+        <div class="stage-target" aria-hidden="true"><span></span></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="moon moon-one"></div>
+        <div class="planet-earth">
+          <div class="cloud cloud-one"></div>
+          <div class="cloud cloud-two"></div>
+          <div class="land land-one"></div>
+          <div class="land land-two"></div>
+          <div class="land land-three"></div>
+        </div>
+      </div>
+      <div class="hero-hud" aria-hidden="true">
+        <div><span>FLIGHT</span><strong>TR-01</strong></div>
+        <div><span>VECTOR</span><strong>0.82 AU</strong></div>
+        <div><span>STATUS</span><strong>ORBITAL</strong></div>
+      </div>
+      <div class="hero-coordinates" aria-hidden="true">SOL / 03 / EARTH STANDARD</div>
+
+      <aside class="planet-facts">
+        <p class="fact-label">Featured planet</p>
+        <h2>Earth</h2>
+        <dl>
+          <div><dt>Diameter</dt><dd>12,742 km</dd></div>
+          <div><dt>Distance from Sun</dt><dd>149.6M km</dd></div>
+          <div><dt>Year length</dt><dd>365.25 days</dd></div>
+        </dl>
+      </aside>
+    </section>
+
+    <section class="planet-section" id="planets">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark"><span></span> The neighborhood</p>
+          <h2>Meet the planets</h2>
+        </div>
+        <p>Eight remarkable worlds orbit our star. From small rocky planets to enormous gas giants, every one tells a different story.</p>
+      </div>
+
+      <div class="planet-grid">
+        <article class="planet-card mercury" data-planet="Mercury" role="button" tabindex="0" aria-label="Explore Mercury">
+          <div class="planet-preview"><div class="mini-planet"></div></div>
+          <div class="card-info"><span>01</span><h3>Mercury</h3><p>88 days</p></div>
+          <div class="planet-insight"><span>CRATERED IRON WORLD</span><p>A tiny world with a huge iron core. Its long days bring dramatic temperature swings.</p></div>
+        </article>
+        <article class="planet-card venus" data-planet="Venus" role="button" tabindex="0" aria-label="Explore Venus">
+          <div class="planet-preview"><div class="mini-planet"></div></div>
+          <div class="card-info"><span>02</span><h3>Venus</h3><p>225 days</p></div>
+          <div class="planet-insight"><span>RUNAWAY GREENHOUSE</span><p>Crushed beneath a carbon-dioxide atmosphere, Venus is hotter than Mercury.</p></div>
+        </article>
+        <article class="planet-card earth" data-planet="Earth" role="button" tabindex="0" aria-label="Explore Earth">
+          <div class="planet-preview"><div class="mini-planet"></div></div>
+          <div class="card-info"><span>03</span><h3>Earth</h3><p>365 days</p></div>
+          <div class="planet-insight"><span>OUR BLUE MARBLE</span><p>Oceans cover most of its surface. It is the only world known to host life.</p></div>
+        </article>
+        <article class="planet-card mars" data-planet="Mars" role="button" tabindex="0" aria-label="Explore Mars">
+          <div class="planet-preview"><div class="mini-planet"></div></div>
+          <div class="card-info"><span>04</span><h3>Mars</h3><p>687 days</p></div>
+          <div class="planet-insight"><span>THE RED FRONTIER</span><p>Home to Olympus Mons, the solar system's largest known volcano, and traces of ancient rivers.</p></div>
+        </article>
+        <article class="planet-card jupiter" data-planet="Jupiter" role="button" tabindex="0" aria-label="Explore Jupiter">
+          <div class="planet-preview"><div class="mini-planet"></div></div>
+          <div class="card-info"><span>05</span><h3>Jupiter</h3><p>12 years</p></div>
+          <div class="planet-insight"><span>THE STORM GIANT</span><p>A planet-sized weather system swirls inside the Great Red Spot, a storm observed for centuries.</p></div>
+        </article>
+        <article class="planet-card saturn" data-planet="Saturn" role="button" tabindex="0" aria-label="Explore Saturn">
+          <div class="planet-preview"><div class="mini-planet"></div></div>
+          <div class="card-info"><span>06</span><h3>Saturn</h3><p>29 years</p></div>
+          <div class="planet-insight"><span>THE RINGED GIANT</span><p>Its bright rings are countless fragments of ice and rock, sculpted by orbiting moons.</p></div>
+        </article>
+        <article class="planet-card uranus" data-planet="Uranus" role="button" tabindex="0" aria-label="Explore Uranus">
+          <div class="planet-preview"><div class="mini-planet"></div></div>
+          <div class="card-info"><span>07</span><h3>Uranus</h3><p>84 years</p></div>
+          <div class="planet-insight"><span>THE SIDEWAYS ICE GIANT</span><p>Tilted by about 98 degrees, Uranus rolls around the Sun through extreme seasons.</p></div>
+        </article>
+        <article class="planet-card neptune" data-planet="Neptune" role="button" tabindex="0" aria-label="Explore Neptune">
+          <div class="planet-preview"><div class="mini-planet"></div></div>
+          <div class="card-info"><span>08</span><h3>Neptune</h3><p>165 years</p></div>
+          <div class="planet-insight"><span>THE BLUE MYSTERY</span><p>More than 4.5 billion kilometres away, this ice giant carries supersonic winds.</p></div>
+        </article>
+      </div>
+      <p class="planet-hint"><span>✦</span> Hover or focus a world to reveal a field note. Select any planet for its full profile.</p>
+      <div class="moon-worlds">
+        <div class="moon-world-heading">
+          <div>
+            <p class="eyebrow"><span></span> Satellites · dwarf worlds · wild geology</p>
+            <h3>Small worlds.<br><em>Huge surprises.</em></h3>
+          </div>
+          <p>Some of the solar system's biggest mysteries are not planets. Explore icy dwarf planets, ocean moons, volcanic landscapes, and worlds with hidden oceans.</p>
+        </div>
+        <div class="celestial-grid" id="moon-atlas">
+          <article class="celestial-card pluto" data-planet="Pluto" role="button" tabindex="0" aria-label="Explore Pluto">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Dwarf planet · Kuiper Belt</span>
+            <h4>Pluto</h4>
+            <p>Glacier plains of nitrogen ice meet water-ice mountains at the edge of the Sun's domain.</p>
+            <span class="celestial-stat">5 known moons · 248-year orbit</span>
+          </article>
+          <article class="celestial-card ceres" data-planet="Ceres" role="button" tabindex="0" aria-label="Explore Ceres">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Dwarf planet · Asteroid Belt</span>
+            <h4>Ceres</h4>
+            <p>Bright salt deposits mark a small, icy world that may still hold briny liquid underground.</p>
+            <span class="celestial-stat">Largest asteroid-belt object</span>
+          </article>
+          <article class="celestial-card europa" data-planet="Europa" role="button" tabindex="0" aria-label="Explore Europa">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Ocean moon · Jupiter</span>
+            <h4>Europa</h4>
+            <p>Jupiter's tides flex Europa's cracked ice shell above a likely global saltwater ocean.</p>
+            <span class="celestial-stat">A hidden ocean beneath the ice</span>
+          </article>
+          <article class="celestial-card titan" data-planet="Titan" role="button" tabindex="0" aria-label="Explore Titan">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Atmosphere-rich moon · Saturn</span>
+            <h4>Titan</h4>
+            <p>Rivers, rain, and lakes shape its surface—but the liquid is methane and ethane, not water.</p>
+            <span class="celestial-stat">Thick nitrogen atmosphere</span>
+          </article>
+          <article class="celestial-card enceladus" data-planet="Enceladus" role="button" tabindex="0" aria-label="Explore Enceladus">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Geyser moon · Saturn</span>
+            <h4>Enceladus</h4>
+            <p>Enormous water-rich plumes erupt from its south pole, feeding Saturn's E ring.</p>
+            <span class="celestial-stat">Ocean material sampled by Cassini</span>
+          </article>
+          <article class="celestial-card io" data-planet="Io" role="button" tabindex="0" aria-label="Explore Io">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Volcanic moon · Jupiter</span>
+            <h4>Io</h4>
+            <p>Constant tidal squeezing powers hundreds of volcanoes across this intensely active moon.</p>
+            <span class="celestial-stat">Most volcanically active world known</span>
+          </article>
+          <article class="celestial-card haumea" data-planet="Haumea" role="button" tabindex="0" aria-label="Explore Haumea">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Ringed dwarf planet · Kuiper Belt</span>
+            <h4>Haumea</h4>
+            <p>A rapidly spinning icy world stretched into an oval, with two moons and a narrow ring.</p>
+            <span class="celestial-stat">A day lasts less than four hours</span>
+          </article>
+          <article class="celestial-card makemake" data-planet="Makemake" role="button" tabindex="0" aria-label="Explore Makemake">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Dwarf planet · Kuiper Belt</span>
+            <h4>Makemake</h4>
+            <p>A distant, frozen world with a thin methane atmosphere and one known moon.</p>
+            <span class="celestial-stat">A year lasts about 305 Earth years</span>
+          </article>
+          <article class="celestial-card eris" data-planet="Eris" role="button" tabindex="0" aria-label="Explore Eris">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Dwarf planet · Scattered disc</span>
+            <h4>Eris</h4>
+            <p>A remote, bright dwarf planet whose discovery helped prompt the debate over Pluto's classification.</p>
+            <span class="celestial-stat">One known moon · Dysnomia</span>
+          </article>
+          <article class="celestial-card ganymede" data-planet="Ganymede" role="button" tabindex="0" aria-label="Explore Ganymede">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Magnetic moon · Jupiter</span>
+            <h4>Ganymede</h4>
+            <p>The largest moon in the solar system, with a cratered surface and a likely salty ocean beneath its ice.</p>
+            <span class="celestial-stat">The only moon known to generate its own magnetic field</span>
+          </article>
+          <article class="celestial-card callisto" data-planet="Callisto" role="button" tabindex="0" aria-label="Explore Callisto">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Ancient moon · Jupiter</span>
+            <h4>Callisto</h4>
+            <p>A heavily cratered, ancient world that may conceal a salty ocean far below its icy crust.</p>
+            <span class="celestial-stat">One of the most cratered worlds known</span>
+          </article>
+          <article class="celestial-card triton" data-planet="Triton" role="button" tabindex="0" aria-label="Explore Triton">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Captured moon · Neptune</span>
+            <h4>Triton</h4>
+            <p>Neptune's largest moon travels backward around its planet and has active nitrogen geysers.</p>
+            <span class="celestial-stat">Retrograde orbit · likely captured Kuiper Belt object</span>
+          </article>
+          <article class="celestial-card phobos" data-planet="Phobos" role="button" tabindex="0" aria-label="Explore Phobos">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Inner moon · Mars</span>
+            <h4>Phobos</h4>
+            <p>A small, irregular moon that orbits so close to Mars it circles the planet in just over seven hours.</p>
+            <span class="celestial-stat">Slowly spiraling toward Mars</span>
+          </article>
+          <article class="celestial-card deimos" data-planet="Deimos" role="button" tabindex="0" aria-label="Explore Deimos">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Outer moon · Mars</span>
+            <h4>Deimos</h4>
+            <p>Mars's smaller, more distant moon is a dark, lumpy body with a surface softened by fine dust.</p>
+            <span class="celestial-stat">Orbits Mars about every 30 hours</span>
+          </article>
+          <article class="celestial-card charon" data-planet="Charon" role="button" tabindex="0" aria-label="Explore Charon">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Moon · Pluto system</span>
+            <h4>Charon</h4>
+            <p>Pluto's largest moon is so substantial that the pair orbit a point in space between them.</p>
+            <span class="celestial-stat">About half Pluto's diameter</span>
+          </article>
+          <article class="celestial-card mimas" data-planet="Mimas" role="button" tabindex="0" aria-label="Explore Mimas">
+            <div class="celestial-visual"><span class="celestial-sphere"></span></div>
+            <span class="celestial-kind">Cratered moon · Saturn</span>
+            <h4>Mimas</h4>
+            <p>A small icy moon marked by Herschel, an impact crater so large it gives Mimas a distinctive appearance.</p>
+            <span class="celestial-stat">One of Saturn's innermost major moons</span>
+          </article>
+        </div>
+        <p class="moon-image-credits">Original CSS-built planet and moon illustrations · surface colors and patterns are interpretive, and all displayed sizes are not to scale.</p>
+      </div>
+      <div class="solar-system-note">
+        <span class="solar-system-index">FIELD GUIDE / 01</span>
+        <p><strong>From inner fire to deep ice.</strong> Mercury, Venus, Earth, and Mars are compact rocky worlds. Jupiter and Saturn are gas giants; Uranus and Neptune are colder ice giants. Beyond them, the Kuiper Belt holds dwarf planets such as Pluto.</p>
+      </div>
+    </section>
+
+    <section class="beyond-section" id="beyond">
+      <div class="beyond-heading">
+        <div>
+          <p class="eyebrow dark"><span></span> Worlds around distant stars</p>
+          <h2>Beyond our solar system</h2>
+        </div>
+        <p>Thousands of planets have now been confirmed around other stars. Explore 28 selected worlds—from nearby rocky candidates to giant planets with clouds of exotic chemistry.</p>
+      </div>
+
+      <div class="beyond-stats">
+        <div><strong>5,900+</strong><span>Confirmed exoplanets</span></div>
+        <div><strong>4,500+</strong><span>Confirmed planetary systems</span></div>
+        <div><strong>1992</strong><span>First confirmed discovery</span></div>
+      </div>
+
+      <div class="exoplanet-grid">
+        <article class="exoplanet-card exo-red" data-planet="Proxima Centauri b"><div class="exo-picture"><span></span></div><span class="exoplanet-type rocky">Rocky</span><h3>Proxima Centauri b</h3><p>Our nearest known exoplanet, orbiting the star closest to the Sun.</p><dl><div><dt>Star</dt><dd>Proxima Centauri</dd></div><div><dt>Distance</dt><dd>4.24 light-years</dd></div></dl></article>
+        <article class="exoplanet-card exo-earth" data-planet="TRAPPIST-1e"><div class="exo-picture"><span></span></div><span class="exoplanet-type super">Super-Earth</span><h3>TRAPPIST-1e</h3><p>A temperate, Earth-sized world in a system with seven known planets.</p><dl><div><dt>Star</dt><dd>TRAPPIST-1</dd></div><div><dt>Discovery</dt><dd>2017</dd></div></dl></article>
+        <article class="exoplanet-card exo-gold" data-planet="51 Pegasi b"><div class="exo-picture"><span></span></div><span class="exoplanet-type hot">Hot Jupiter</span><h3>51 Pegasi b</h3><p>The first confirmed planet discovered around a Sun-like star.</p><dl><div><dt>Star</dt><dd>51 Pegasi</dd></div><div><dt>Discovery</dt><dd>1995</dd></div></dl></article>
+        <article class="exoplanet-card exo-ring" data-planet="Kepler-16b"><div class="exo-picture"><span></span></div><span class="exoplanet-type gas">Gas giant</span><h3>Kepler-16b</h3><p>A giant world that circles two stars, confirmed by the Kepler mission.</p><dl><div><dt>Star</dt><dd>Kepler-16</dd></div><div><dt>Discovery</dt><dd>2011</dd></div></dl></article>
+        <article class="exoplanet-card exo-green" data-planet="Kepler-452b"><div class="exo-picture"><span></span></div><span class="exoplanet-type rocky">Rocky</span><h3>Kepler-452b</h3><p>A Super-Earth in the habitable zone of a star similar to our Sun.</p><dl><div><dt>Star</dt><dd>Kepler-452</dd></div><div><dt>Distance</dt><dd>1,400 light-years</dd></div></dl></article>
+        <article class="exoplanet-card exo-blue" data-planet="K2-18 b"><div class="exo-picture"><span></span></div><span class="exoplanet-type ocean">Sub-Neptune</span><h3>K2-18 b</h3><p>A sub-Neptune where scientists detected possible carbon-bearing molecules.</p><dl><div><dt>Star</dt><dd>K2-18</dd></div><div><dt>Distance</dt><dd>124 light-years</dd></div></dl></article>
+        <article class="exoplanet-card exo-hot" data-planet="WASP-12b"><div class="exo-picture"><span></span></div><span class="exoplanet-type hot">Ultra-hot</span><h3>WASP-12b</h3><p>An extremely hot gas giant being stretched and heated by its host star.</p><dl><div><dt>Star</dt><dd>WASP-12</dd></div><div><dt>Year length</dt><dd>1.09 Earth days</dd></div></dl></article>
+        <article class="exoplanet-card exo-purple" data-planet="TOI-700 d"><div class="exo-picture"><span></span></div><span class="exoplanet-type super">Super-Earth</span><h3>TOI-700 d</h3><p>An Earth-sized planet in the habitable zone of a small red star.</p><dl><div><dt>Star</dt><dd>TOI-700</dd></div><div><dt>Discovery</dt><dd>2020</dd></div></dl></article>
+      </div>
+
+      <div class="giant-worlds" id="giants">
+        <div class="giant-worlds-heading">
+          <p class="eyebrow"><span></span> A closer look</p>
+          <h3>Giants with stories to tell</h3>
+          <p>Four very different worlds show just how strange the outer solar system can be.</p>
+        </div>
+        <div class="giant-world-grid">
+          <article class="giant-world giant-neptune">
+            <span class="giant-world-kicker">The blue mystery · Ice giant</span>
+            <h4>Neptune</h4>
+            <p>A deep-blue world nearly 4.5 billion kilometres from the Sun. Methane tints its clouds, while winds race faster than the speed of sound.</p>
+            <dl><div><dt>Year</dt><dd>165 Earth years</dd></div><div><dt>Known moons</dt><dd>16</dd></div></dl>
+          </article>
+          <article class="giant-world giant-saturn">
+            <span class="giant-world-kicker">The ringed giant · Gas giant</span>
+            <h4>Saturn</h4>
+            <p>Its bright rings are made from countless pieces of water ice and rock, ranging from dust-sized grains to mountain-sized chunks.</p>
+            <dl><div><dt>Year</dt><dd>29.4 Earth years</dd></div><div><dt>Known moons</dt><dd>146*</dd></div></dl>
+          </article>
+          <article class="giant-world giant-uranus">
+            <span class="giant-world-kicker">The sideways world · Ice giant</span>
+            <h4>Uranus</h4>
+            <p>Uranus spins on its side, giving it some of the most extreme seasons in the solar system. Its pale blue-green hue comes from atmospheric methane.</p>
+            <dl><div><dt>Year</dt><dd>84 Earth years</dd></div><div><dt>Axial tilt</dt><dd>About 98°</dd></div></dl>
+          </article>
+          <article class="giant-world giant-jupiter">
+            <span class="giant-world-kicker">The storm giant · Gas giant</span>
+            <h4>Jupiter</h4>
+            <p>A colossal world of swirling cloud bands, lightning, and the Great Red Spot — a storm larger than Earth that has lasted for centuries.</p>
+            <dl><div><dt>Year</dt><dd>11.86 Earth years</dd></div><div><dt>Known moons</dt><dd>95*</dd></div></dl>
+          </article>
+        </div>
+        <p class="giant-world-note">*Moon counts can change as new small moons are confirmed. Figures reflect published counts and may vary by source.</p>
+      </div>
+
+      <p class="catalog-note">This illustrated selection features 28 exoplanets, including 20 additions. Many sizes, temperatures, atmospheres, and surface conditions are estimates or remain unknown; a habitable-zone orbit alone does not mean a planet is habitable.</p>
+    </section>
+
+    <section class="mission-log-section" id="mission-log" aria-labelledby="missionLogTitle">
+      <div class="mission-log-heading">
+        <div>
+          <p class="eyebrow"><span></span> The explorers</p>
+          <h2 id="missionLogTitle">A trail of firsts</h2>
+        </div>
+        <p>Robotic spacecraft turn distant points of light into places we can map. Each flyby, orbit, and landing has changed what we know about our neighborhood.</p>
+      </div>
+      <div class="mission-timeline">
+        <article class="timeline-stop"><span class="timeline-year">1979</span><span class="timeline-dot" aria-hidden="true"></span><p class="timeline-kicker">Voyager 1 · Jupiter</p><h3>Storms in close-up</h3><p>Voyager revealed Jupiter's cloud bands, active moons, and the scale of the Great Red Spot.</p></article>
+        <article class="timeline-stop"><span class="timeline-year">2005</span><span class="timeline-dot" aria-hidden="true"></span><p class="timeline-kicker">Huygens · Titan</p><h3>A landing on another moon</h3><p>After travelling with Cassini, Huygens descended through Titan's haze and sent back the first views from its surface.</p></article>
+        <article class="timeline-stop"><span class="timeline-year">2015</span><span class="timeline-dot" aria-hidden="true"></span><p class="timeline-kicker">New Horizons · Pluto</p><h3>The frontier comes into focus</h3><p>New Horizons revealed nitrogen glaciers, rugged mountains, and a surprisingly varied dwarf planet.</p></article>
+        <article class="timeline-stop"><span class="timeline-year">2021</span><span class="timeline-dot" aria-hidden="true"></span><p class="timeline-kicker">Perseverance · Mars</p><h3>Reading an ancient delta</h3><p>Perseverance began exploring Jezero Crater and caching rock samples from a landscape shaped by ancient water.</p></article>
+      </div>
+      <p class="mission-log-source">Mission dates and discoveries: <a href="https://science.nasa.gov/mission/voyager/" target="_blank" rel="noreferrer">NASA Voyager</a> · <a href="https://science.nasa.gov/mission/cassini/" target="_blank" rel="noreferrer">NASA Cassini</a> · <a href="https://science.nasa.gov/mission/new-horizons/" target="_blank" rel="noreferrer">NASA New Horizons</a> · <a href="https://science.nasa.gov/mission/mars-2020-perseverance/" target="_blank" rel="noreferrer">NASA Perseverance</a></p>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="gallery-heading">
+        <div>
+          <p class="eyebrow dark"><span></span> Cosmic observatory</p>
+          <h2>Windows into space</h2>
+        </div>
+        <p>Every telescope image is a time machine. Explore what planetary landscapes, reflected light, and distant observatories reveal about worlds far beyond our horizon.</p>
+      </div>
+      <div class="gallery-grid">
+        <article class="gallery-card gallery-one"><div><span>01 · OUR HOME</span><h3>Blue planet</h3><p>Liquid oceans, a protective magnetic field, and a living atmosphere make Earth a world without a known twin.</p><strong class="gallery-data">1 MOON · 1 YEAR = 365.25 DAYS</strong></div></article>
+        <article class="gallery-card gallery-two"><div><span>02 · ICE IN ORBIT</span><h3>Ringed giant</h3><p>Saturn's rings stretch hundreds of thousands of kilometres, yet are astonishingly thin.</p><strong class="gallery-data">RINGS MADE MOSTLY OF WATER ICE</strong></div></article>
+        <article class="gallery-card gallery-three"><div><span>03 · ROBOTIC FRONTIER</span><h3>Red frontier</h3><p>Rovers read the rocks for clues to Mars' ancient rivers, lakes, and changing climate.</p><strong class="gallery-data">A MARTIAN DAY: 24 H 37 M</strong></div></article>
+        <article class="gallery-card gallery-four"><div><span>04 · LIGHT FROM DEEP TIME</span><h3>Windows into the deep</h3><p>Space telescopes collect ancient light to map star nurseries, distant galaxies, and the atmospheres of exoplanets.</p><strong class="gallery-data">LOOK FARTHER · LOOK BACK IN TIME</strong></div></article>
+      </div>
+    </section>
+
+    <section class="mission-section" id="missions">
+      <div class="mission-image"><div class="mars-surface"><span class="rover"></span></div></div>
+      <div class="mission-copy">
+        <p class="eyebrow dark"><span></span> Red planet · field notes</p>
+        <h2>Follow the<br>Jezero trail</h2>
+        <p>NASA's Perseverance rover landed in Jezero Crater in 2021. Its ancient river delta preserves layered rocks that may reveal how Mars shifted from a wetter world to today's cold desert.</p>
+        <div class="mission-facts"><div><span>ROVER</span><strong>Perseverance</strong></div><div><span>LANDING SITE</span><strong>Jezero Crater</strong></div></div>
+        <a href="planet.html?planet=Mars" class="text-link">Explore the Mars profile <span>→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="planet-cutscene" id="planetCutscene" aria-hidden="true">
+    <div class="cutscene-cockpit-frame" aria-hidden="true">
+      <span class="cockpit-corner cockpit-corner-tl"></span>
+      <span class="cockpit-corner cockpit-corner-tr"></span>
+      <span class="cockpit-corner cockpit-corner-bl"></span>
+      <span class="cockpit-corner cockpit-corner-br"></span>
+      <div class="cockpit-scanline"></div>
+      <div class="cockpit-rail cockpit-rail-left">NAV 018.44<br>VEL 27.8 KM/S</div>
+      <div class="cockpit-rail cockpit-rail-right">LNK 99.8%<br>SYS NOMINAL</div>
+    </div>
+    <div class="cutscene-stars"></div>
+    <div class="cutscene-nebula" aria-hidden="true"></div>
+    <div class="cutscene-warp" aria-hidden="true"></div>
+    <div class="cutscene-flight-path" aria-hidden="true"></div>
+    <div class="cutscene-probe" aria-hidden="true"><span></span></div>
+    <div class="cutscene-reticle" aria-hidden="true"><span></span></div>
+    <div class="cutscene-sequence" aria-hidden="true">
+      <span class="cutscene-beat cutscene-beat-launch">01 <i></i> Leaving orbit</span>
+      <span class="cutscene-beat cutscene-beat-cruise">02 <i></i> Crossing deep space</span>
+      <span class="cutscene-beat cutscene-beat-arrival">03 <i></i> Entering the system</span>
+    </div>
+    <div class="cutscene-instrument" aria-hidden="true">
+      <span>DEEP SPACE TRANSIT</span>
+      <span class="cutscene-instrument-signal"><i></i> SIGNAL LOCKED</span>
+    </div>
+    <div class="cutscene-world" id="cutsceneWorld"></div>
+    <div class="cutscene-label">
+      <span>Rendezvous confirmed</span>
+      <strong id="cutscenePlanetName" aria-live="polite">Planet</strong>
+      <p>Entering planetary orbit</p>
+    </div>
+    <div class="cutscene-progress" aria-hidden="true"><span></span></div>
+  </div>
+
+  <script src="cutscene-worlds.js"></script>
+  <script src="space-audio.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

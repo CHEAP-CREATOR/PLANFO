@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planet Details</title>
+  <link rel="stylesheet" href="space-audio.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="planet.css">
+</head>
+<body class="planet-detail-page">
+  <main class="detail-page">
+    <header class="detail-header">
+      <a id="backLink" class="back-link" href="index.html#planets" aria-label="Return to planet collection"><span>←</span> <span id="backText">Back to planets</span></a>
+      <p>PLANET / <span id="headerNumber">01</span></p>
+      <p class="detail-system-status" aria-hidden="true">NAV-LINK <i></i> ONLINE</p>
+      <div class="space-audio-control">
+        <button class="space-audio-toggle" id="spaceAudioToggle" type="button" aria-label="Enable synthesized space audio" aria-pressed="false">
+          <span class="space-audio-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="spaceAudioLabel">Space audio off</span>
+        </button>
+        <span class="space-audio-status" id="spaceAudioStatus" aria-live="polite">Sound is off.</span>
+      </div>
+    </header>
+
+    <section class="detail-hero">
+      <div class="planet-showcase">
+        <div class="showcase-grid" aria-hidden="true"></div>
+        <div class="showcase-target" aria-hidden="true"><span></span></div>
+        <div class="rings" id="rings"></div>
+        <div class="detail-planet" id="detailPlanet"></div>
+        <p class="planet-art-note">Original digital illustration · not to scale</p>
+      </div>
+
+      <div class="detail-copy">
+        <p class="type" id="planetType">Terrestrial planet</p>
+        <h1 id="planetName">Mercury</h1>
+        <p class="description" id="planetDescription"></p>
+
+        <dl class="facts-grid">
+          <div><dt>Diameter</dt><dd id="diameter">—</dd></div>
+          <div><dt id="distanceLabel">Distance from Sun</dt><dd id="distance">—</dd></div>
+          <div><dt>Length of year</dt><dd id="year">—</dd></div>
+          <div><dt>Length of day</dt><dd id="day">—</dd></div>
+          <div><dt id="moonLabel">Known moons</dt><dd id="moons">—</dd></div>
+          <div><dt>Average temperature</dt><dd id="temperature">—</dd></div>
+          <div><dt>Surface gravity</dt><dd id="gravity">—</dd></div>
+          <div><dt>Main atmosphere</dt><dd id="atmosphere">—</dd></div>
+          <div><dt>Ring system</dt><dd id="ringsDetail">—</dd></div>
+          <div><dt>Planet type</dt><dd id="composition">—</dd></div>
+        </dl>
+
+        <div class="fact-banner">
+          <span>Did you know?</span>
+          <p id="planetFact"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="world-dossier" aria-labelledby="dossierTitle">
+      <div class="dossier-heading">
+        <p class="type">Field notes · beyond the numbers</p>
+        <h2 id="dossierTitle">A world in context</h2>
+        <p>Key discoveries, the story behind the data, and the questions still waiting for an answer.</p>
+      </div>
+      <div class="dossier-grid">
+        <article class="dossier-card dossier-geology">
+          <span>01 / TERRAIN & CLIMATE</span>
+          <h3>The world itself</h3>
+          <p id="worldGeology"></p>
+        </article>
+        <article class="dossier-card dossier-exploration">
+          <span>02 / HUMAN EXPLORATION</span>
+          <h3>How we found out</h3>
+          <p id="worldExploration"></p>
+        </article>
+        <article class="dossier-card dossier-mystery">
+          <span>03 / OPEN QUESTIONS</span>
+          <h3>What remains unknown</h3>
+          <p id="worldMystery"></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div class="planet-return-cutscene" id="planetReturnCutscene" aria-hidden="true">
+    <div class="return-cockpit-frame" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <div>RETURN VECTOR / SOL-03</div>
+    </div>
+    <div class="return-cutscene-stars" aria-hidden="true"></div>
+    <div class="return-cutscene-streaks" aria-hidden="true"></div>
+    <div class="return-cutscene-world" id="returnCutsceneWorld" aria-hidden="true"></div>
+    <div class="return-cutscene-copy">
+      <span>Course set</span>
+      <strong id="returnDestination">Returning to the solar system</strong>
+      <p>Leaving <span id="returnPlanetName">this world</span></p>
+    </div>
+  </div>
+  <script src="cutscene-worlds.js"></script>
+  <script src="space-audio.js"></script>
+  <script src="planet.js"></script>
+</body>
+</html>

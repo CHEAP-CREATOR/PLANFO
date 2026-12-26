@@ -1,0 +1,572 @@
+:root { --ink:#101a27; --paper:#f2efe7; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"DM Sans",sans-serif; color:var(--ink); background:var(--paper); }
+.detail-page { min-height:100vh; }
+.detail-header { height:86px; position:relative; display:flex; align-items:center; justify-content:space-between; padding:0 6%; border-bottom:1px solid rgba(16,26,39,.1); }
+.back-link { color:var(--ink); text-decoration:none; font-size:13px; font-weight:700; } .back-link span { display:inline-grid; place-items:center; width:36px; height:36px; border:1px solid rgba(16,26,39,.16); border-radius:50%; margin-right:10px; }
+.detail-header p { font-size:10px; letter-spacing:.18em; font-weight:700; }
+.detail-hero { min-height:calc(100vh - 86px); display:grid; grid-template-columns:48% 52%; }
+.planet-showcase { position:relative; display:grid; place-items:center; overflow:hidden; background:radial-gradient(circle at 50% 50%, #26394a 0 8%, #192936 58%, #101d27 100%); }
+.planet-art-note { position:absolute; z-index:4; left:24px; bottom:20px; margin:0; color:rgba(207,227,255,.5); font-size:8px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+.detail-planet { position:relative; width:min(420px,58%); aspect-ratio:1; border-radius:50%; z-index:2; overflow:hidden; isolation:isolate; box-shadow:inset -55px -25px 65px rgba(0,0,0,.48), 0 35px 70px rgba(0,0,0,.32); }
+.detail-planet::before { content:""; position:absolute; z-index:1; inset:0; border-radius:inherit; pointer-events:none; background:radial-gradient(ellipse at 29% 21%,rgba(255,255,255,.55),transparent 30%),linear-gradient(108deg,transparent 42%,rgba(0,0,0,.38)); mix-blend-mode:screen; opacity:.72; }
+.detail-planet::after { content:""; position:absolute; z-index:2; inset:0; border-radius:inherit; pointer-events:none; background:linear-gradient(112deg,transparent 28%,rgba(238,248,255,.11) 49%,transparent 70%); mix-blend-mode:screen; }
+.detail-planet.mercury {
+  background:
+    radial-gradient(circle at 29% 34%,transparent 0 7%,rgba(50,50,53,.72) 7.5% 9%,rgba(217,212,198,.34) 9.5% 10.5%,transparent 11%),
+    radial-gradient(circle at 68% 63%,transparent 0 10%,rgba(52,51,53,.62) 10.5% 12%,rgba(213,207,192,.27) 12.5% 13.5%,transparent 14%),
+    radial-gradient(circle at 44% 69%,transparent 0 4%,rgba(50,51,53,.54) 4.5% 6%,transparent 6.5%),
+    radial-gradient(circle at 35% 27%,#d1cec3,#8c8d86 49%,#444649);
+}
+.detail-planet.venus {
+  background:
+    repeating-linear-gradient(158deg,transparent 0 25px,rgba(255,230,177,.31) 26px 34px,rgba(143,76,45,.21) 35px 43px,transparent 44px 59px),
+    radial-gradient(ellipse at 54% 46%,rgba(255,232,186,.6),transparent 30%),
+    radial-gradient(circle at 35% 28%,#eed19a,#b8754e 56%,#663a33);
+}
+.detail-planet.earth {
+  background:
+    radial-gradient(ellipse at 28% 42%,#9fb875 0 9%,transparent 9.7%),
+    radial-gradient(ellipse at 66% 56%,#88a86f 0 12%,transparent 12.8%),
+    radial-gradient(ellipse at 42% 73%,#c0ad7e 0 7%,transparent 7.7%),
+    radial-gradient(ellipse at 58% 28%,rgba(255,255,255,.82) 0 3%,transparent 11%),
+    radial-gradient(ellipse at 27% 63%,rgba(255,255,255,.68) 0 2%,transparent 10%),
+    radial-gradient(circle at 35% 27%,#b7e7f2 0 9%,#4e9ec1 47%,#1e527e 100%);
+}
+.detail-planet.mars {
+  background:
+    radial-gradient(circle at 26% 38%,transparent 0 6%,rgba(80,39,33,.6) 6.5% 8%,transparent 8.5%),
+    radial-gradient(circle at 68% 62%,transparent 0 10%,rgba(77,37,33,.52) 10.5% 12%,transparent 12.5%),
+    radial-gradient(ellipse at 33% 20%,#f0aa7e 0 8%,transparent 17%),
+    radial-gradient(circle at 38% 27%,#df9167 0 10%,#b85b3f 45%,#61382f);
+}
+.detail-planet.jupiter {
+  background:
+    radial-gradient(ellipse at 67% 63%,#b95742 0 7%,#e09a72 8% 10%,transparent 11%),
+    repeating-linear-gradient(0deg,#ead8b8 0 24px,#b77d60 25px 42px,#f0e2c6 43px 66px,#8d6454 67px 82px,#d1b391 83px 104px);
+}
+.detail-planet.saturn {
+  background:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.13) 0 9px,transparent 10px 24px),
+    radial-gradient(ellipse at 35% 28%,#f1deb2,#c4a174 54%,#76614b);
+}
+.detail-planet.uranus {
+  background:
+    radial-gradient(ellipse at 34% 31%,rgba(255,255,255,.54),transparent 26%),
+    repeating-linear-gradient(0deg,transparent 0 38px,rgba(225,255,248,.12) 39px 45px,transparent 46px 62px),
+    linear-gradient(145deg,#c8f1e9,#78bdc4 55%,#3b7282);
+}
+.detail-planet.neptune {
+  background:
+    radial-gradient(ellipse at 66% 53%,#8bbdeb 0 6%,#315fa9 7% 11%,transparent 13%),
+    radial-gradient(ellipse at 28% 35%,rgba(189,224,255,.35),transparent 27%),
+    linear-gradient(145deg,#5a95d5,#28569f 56%,#122d65);
+}
+.detail-planet.sun { background:radial-gradient(circle at 38% 32%,#fff8b8 0 8%,#ffd45f 28%,#f59a38 58%,#c44d20 100%); box-shadow:0 0 55px rgba(255,166,47,.7),inset -55px -25px 65px rgba(180,72,20,.38); }
+.rings { position:absolute; z-index:3; top:50%; left:50%; width:min(620px,78%); height:22%; border:13px solid rgba(215,194,154,.72); border-radius:50%; transform:translate(-50%,-50%) rotate(-12deg); display:none; box-shadow:0 0 0 5px rgba(215,194,154,.16),0 0 28px rgba(161,202,255,.2); }
+.rings::after { content:""; position:absolute; inset:7px 12px; border:3px solid rgba(238,224,193,.58); border-radius:50%; }
+.rings.jupiter { border-width:5px; border-color:rgba(207,196,160,.46); }
+.rings.uranus { border-width:8px; border-color:rgba(148,185,187,.58); }
+.rings.neptune { border-width:5px; border-style:dashed; border-color:rgba(129,177,221,.5); }
+.rings.haumea { border-width:4px; border-color:rgba(216,229,245,.7); }
+.detail-copy { display:flex; flex-direction:column; justify-content:center; padding:60px 10%; }
+.type { text-transform:uppercase; letter-spacing:.17em; font-size:10px; color:#7d858c; font-weight:700; }
+.detail-copy h1 { font-family:"Manrope",sans-serif; font-size:clamp(65px,8vw,118px); line-height:.9; letter-spacing:-.07em; margin:18px 0 24px; }
+.description { max-width:570px; color:#626a70; line-height:1.8; font-size:15px; }
+.facts-grid { display:grid; grid-template-columns:repeat(2,1fr); margin:32px 0 24px; border-top:1px solid rgba(16,26,39,.12); }
+.facts-grid div { padding:16px 16px 16px 0; border-bottom:1px solid rgba(16,26,39,.12); }
+.facts-grid div:nth-child(odd) { border-right:1px solid rgba(16,26,39,.12); }
+.facts-grid div:nth-child(even) { padding-left:16px; }
+.facts-grid dt { color:#92979b; text-transform:uppercase; letter-spacing:.12em; font-size:9px; margin-bottom:7px; }
+.facts-grid dd { margin:0; font-family:"Manrope",sans-serif; font-size:16px; font-weight:700; }
+.fact-banner { background:#dde5df; border-left:3px solid #6b9290; padding:16px 20px; }
+.fact-banner span { text-transform:uppercase; letter-spacing:.13em; font-size:9px; font-weight:800; } .fact-banner p { margin:7px 0 0; color:#56615f; line-height:1.5; font-size:13px; }
+@media(max-width:800px) { .detail-hero { grid-template-columns:1fr; } .planet-showcase { height:380px; } .detail-copy { padding:50px 7%; } .detail-copy h1 { font-size:64px; } }
+.detail-planet[class*="exoplanet-"] { border-radius:50%; }
+.detail-planet.exoplanet-proxima { background:radial-gradient(circle at 35% 28%,#b98467,#77483a 55%,#3d2925); }
+.detail-planet.exoplanet-trappist { background:radial-gradient(circle at 35% 28%,#a7dae2,#5a9e83 55%,#315678); }
+.detail-planet.exoplanet-51 { background:repeating-linear-gradient(0deg,#dec17f 0 34px,#ad7a51 35px 55px,#efdba8 56px 82px); }
+.detail-planet.exoplanet-kepler16 { background:linear-gradient(145deg,#d8c18b,#8a8068 60%,#4d554f); }
+.detail-planet.exoplanet-kepler452 { background:radial-gradient(circle at 35% 28%,#9ac9ae,#668d68 55%,#354d3c); }
+.detail-planet.exoplanet-k2 { background:radial-gradient(circle at 35% 28%,#91c8d7,#4e8293 55%,#263d66); }
+.detail-planet.exoplanet-wasp { background:radial-gradient(circle at 35% 28%,#ffd48a,#dc7a3d 55%,#78352f); box-shadow:0 0 55px rgba(238,143,67,.5),inset -55px -25px 65px rgba(70,20,20,.55); }
+.detail-planet.exoplanet-toi { background:radial-gradient(circle at 35% 28%,#a7b8ad,#716c88 55%,#3a415c); }
+.detail-planet.exoplanet-extra.exo-red { background:radial-gradient(circle at 35% 28%,#bd8d72,#844c3c 55%,#3d2925); }
+.detail-planet.exoplanet-extra.exo-earth { background:radial-gradient(circle at 35% 28%,#acd8de,#63998c 55%,#315678); }
+.detail-planet.exoplanet-extra.exo-gold { background:repeating-linear-gradient(0deg,#dec17f 0 34px,#ad7a51 35px 55px,#efdba8 56px 82px); }
+.detail-planet.exoplanet-extra.exo-green { background:radial-gradient(circle at 35% 30%,#9ac9ae,#668d68 55%,#354d3c); }
+.detail-planet.exoplanet-extra.exo-blue { background:radial-gradient(circle at 35% 28%,#91c8d7,#4e8293 55%,#263d66); }
+.detail-planet.exoplanet-extra.exo-hot { background:radial-gradient(circle at 35% 28%,#ffd48a,#dc7a3d 55%,#78352f); box-shadow:0 0 55px rgba(238,143,67,.5),inset -55px -25px 65px rgba(70,20,20,.55); }
+.detail-planet.exoplanet-extra.exo-purple { background:radial-gradient(circle at 35% 28%,#a7b8ad,#716c88 55%,#3a415c); }
+
+.detail-planet.pluto {
+  background:
+    radial-gradient(ellipse at 68% 37%,#d8c1a8 0 8%,transparent 9%),
+    radial-gradient(ellipse at 36% 65%,#a95655 0 12%,transparent 13%),
+    radial-gradient(circle at 34% 28%,#f0d7b8,#bd886c 54%,#563a48);
+}
+.detail-planet.ceres {
+  background:
+    radial-gradient(ellipse at 60% 48%,#fff9e9 0 3%,transparent 7%),
+    radial-gradient(ellipse at 42% 60%,#f0e7d2 0 2%,transparent 6%),
+    radial-gradient(circle at 34% 28%,#d1c9b8,#87877f 55%,#414651);
+}
+.detail-planet.haumea {
+  background:
+    repeating-linear-gradient(0deg,transparent 0 23px,rgba(242,247,252,.2) 24px 27px,transparent 28px 42px),
+    radial-gradient(ellipse at 34% 28%,#f3efe3,#bfc2c4 58%,#5b6678);
+}
+.detail-planet.makemake {
+  background:
+    radial-gradient(ellipse at 66% 65%,rgba(201,119,74,.72) 0 12%,transparent 13%),
+    radial-gradient(circle at 34% 28%,#d7b7a0,#a36c58 56%,#4c3a45);
+}
+.detail-planet.eris {
+  background:
+    radial-gradient(ellipse at 62% 38%,rgba(255,255,255,.72) 0 4%,transparent 12%),
+    radial-gradient(circle at 34% 28%,#e6e3dc,#b8bec2 54%,#555d6d);
+}
+.detail-planet.ceres,.detail-planet.pluto,.detail-planet.haumea,.detail-planet.makemake,.detail-planet.eris {
+  box-shadow:inset -55px -25px 65px rgba(0,0,0,.5),0 0 48px rgba(138,190,255,.13),0 35px 70px rgba(0,0,0,.32);
+}
+.detail-planet.europa {
+  background:
+    repeating-linear-gradient(145deg,transparent 0 22px,rgba(132,75,90,.58) 23px 26px,transparent 27px 43px),
+    radial-gradient(ellipse at 30% 26%,#fff8e9,#c8b99f 58%,#5a6178);
+}
+.detail-planet.titan {
+  background:
+    repeating-linear-gradient(150deg,transparent 0 34px,rgba(255,220,154,.2) 35px 39px,transparent 40px 58px),
+    radial-gradient(ellipse at 34% 28%,#f2cd91,#bb8049 55%,#614432);
+}
+.detail-planet.enceladus {
+  background:
+    repeating-linear-gradient(145deg,transparent 0 28px,rgba(112,177,204,.5) 29px 32px,transparent 33px 51px),
+    radial-gradient(circle at 33% 27%,#fff,#b8e4ed 52%,#627e9d);
+}
+.detail-planet.io {
+  background:
+    radial-gradient(ellipse at 67% 34%,#f4db8b 0 8%,transparent 9%),
+    radial-gradient(ellipse at 30% 66%,#b94735 0 11%,transparent 12%),
+    radial-gradient(circle at 33% 27%,#ffe191,#dc813f 52%,#853c3c);
+}
+.detail-planet.ganymede {
+  background:
+    radial-gradient(ellipse at 63% 66%,rgba(128,133,132,.72) 0 12%,transparent 13%),
+    radial-gradient(circle at 34% 28%,#dfcdb1,#877968 54%,#44434a);
+}
+.detail-planet.callisto {
+  background:
+    radial-gradient(circle at 28% 42%,transparent 0 7%,rgba(57,52,48,.56) 7.5% 9%,transparent 9.5%),
+    radial-gradient(circle at 68% 66%,transparent 0 10%,rgba(57,52,48,.46) 10.5% 12%,transparent 12.5%),
+    radial-gradient(circle at 34% 28%,#c9b9a2,#716657 54%,#393b42);
+}
+.detail-planet.triton { background:radial-gradient(ellipse at 34% 28%,#f0e2d4,#ad9990 58%,#55596b); }
+.detail-planet.phobos,.detail-planet.deimos { background:radial-gradient(circle at 34% 28%,#c2a487,#786454 54%,#3c3434); }
+.detail-planet.charon {
+  background:
+    radial-gradient(ellipse at 62% 38%,#bd8272 0 9%,transparent 10%),
+    radial-gradient(circle at 34% 28%,#ded0bc,#a18a77 54%,#504653);
+}
+.detail-planet.mimas {
+  background:
+    radial-gradient(circle at 61% 45%,transparent 0 20%,rgba(76,80,95,.65) 20.5% 24%,transparent 24.5%),
+    radial-gradient(circle at 34% 28%,#f0e5d0,#b8aa96 54%,#656779);
+}
+
+body.return-cutscene-open { overflow:hidden; }
+
+.planet-return-cutscene {
+  position:fixed;
+  z-index:999;
+  inset:0;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  color:#f1f7ff;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(55,112,179,.26),transparent 42%),
+    radial-gradient(ellipse at center,#091629 0%,#020711 76%);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.planet-return-cutscene.active {
+  visibility:visible;
+  pointer-events:auto;
+  animation:returnCutsceneReveal .65s cubic-bezier(.16,1,.3,1) forwards;
+}
+.planet-return-cutscene.active .return-cutscene-planet,
+.planet-return-cutscene.active .return-cutscene-rings,
+.planet-return-cutscene.active .return-cutscene-copy { will-change:transform,opacity; }
+
+.return-cutscene-stars,
+.return-cutscene-streaks {
+  position:absolute;
+  inset:-25%;
+  pointer-events:none;
+}
+
+.return-cutscene-stars {
+  opacity:.72;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.92) 0 1px,transparent 1.5px),
+    radial-gradient(circle,rgba(134,206,255,.75) 0 1px,transparent 1.5px);
+  background-size:67px 67px,119px 119px;
+  background-position:8px 17px,43px 61px;
+}
+
+.return-cutscene-streaks {
+  opacity:0;
+  background:repeating-linear-gradient(108deg,transparent 0 9%,rgba(108,186,255,.2) 9.1% 9.2%,transparent 9.3% 18%);
+}
+
+.planet-return-cutscene.active .return-cutscene-streaks {
+  animation:returnStreaks 1.2s ease-out forwards;
+}
+
+.return-cutscene-world {
+  position:absolute;
+  z-index:2;
+  top:50%;
+  left:50%;
+  width:min(28vw,250px);
+  aspect-ratio:1;
+  display:grid;
+  place-items:center;
+  transform:translate(-50%,-50%);
+}
+
+.return-cutscene-world .return-cutscene-planet {
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:100%;
+  max-width:none;
+  animation:returnWorldExit 1.25s cubic-bezier(.4,0,.8,.3) forwards;
+}
+
+.return-cutscene-rings {
+  position:absolute;
+  z-index:2;
+  top:50%;
+  left:50%;
+  width:148%;
+  height:42%;
+  border:6px solid rgba(208,220,239,.76);
+  border-radius:50%;
+  transform:translate(-50%,-50%) rotate(-17deg);
+  box-shadow:0 0 0 5px rgba(188,202,224,.2),0 0 24px rgba(143,196,255,.32);
+  pointer-events:none;
+  animation:returnWorldExit 1.25s cubic-bezier(.4,0,.8,.3) forwards;
+}
+
+.return-cutscene-rings::after {
+  content:"";
+  position:absolute;
+  inset:8px 11px;
+  border:2px solid rgba(225,233,247,.58);
+  border-radius:50%;
+}
+
+.return-cutscene-rings.cutscene-rings-jupiter { border-width:3px; border-color:rgba(207,196,160,.45); box-shadow:0 0 0 3px rgba(188,202,224,.13); }
+.return-cutscene-rings.cutscene-rings-uranus { border-width:4px; border-color:rgba(148,185,187,.58); box-shadow:0 0 0 3px rgba(148,185,187,.14); }
+.return-cutscene-rings.cutscene-rings-neptune { border-width:3px; border-style:dashed; border-color:rgba(129,177,221,.48); box-shadow:0 0 0 3px rgba(129,177,221,.12); }
+.return-cutscene-rings.cutscene-rings-haumea { border-width:3px; border-color:rgba(216,229,245,.68); box-shadow:0 0 0 3px rgba(188,202,224,.15); }
+
+.planet-return-cutscene .cutscene-moon-system {
+  position:absolute;
+  z-index:5;
+  inset:0;
+  overflow:visible;
+  pointer-events:none;
+}
+
+.planet-return-cutscene .cutscene-moon-orbit {
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:var(--orbit-size,145%);
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  animation:cutsceneMoonOrbit var(--orbit-duration,7s) linear var(--orbit-delay,0s) infinite;
+}
+
+.planet-return-cutscene .cutscene-moon {
+  position:absolute;
+  top:50%;
+  left:100%;
+  width:15px;
+  height:15px;
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 26%,#f0ece1,#a5a29b 56%,#555965);
+  box-shadow:inset -4px -3px 6px rgba(0,0,0,.55),0 0 12px rgba(154,203,255,.38);
+  transform:translate(-50%,-50%);
+}
+
+.planet-return-cutscene .moon-phobos,.planet-return-cutscene .moon-deimos { background:radial-gradient(circle at 30% 26%,#d1b795,#8b7158 58%,#473c37); }
+.planet-return-cutscene .moon-io { background:radial-gradient(circle at 30% 26%,#fff0ad,#d68d42 58%,#843c36); }
+.planet-return-cutscene .moon-europa { background:radial-gradient(circle at 30% 26%,#f5eddb,#c2b5a2 58%,#636b83); }
+.planet-return-cutscene .moon-ganymede { background:radial-gradient(circle at 30% 26%,#ded0b8,#8e7c68 58%,#4b4b55); }
+.planet-return-cutscene .moon-callisto { background:radial-gradient(circle at 30% 26%,#d0bea5,#796c5c 58%,#3e414a); }
+.planet-return-cutscene .moon-titan { background:radial-gradient(circle at 30% 26%,#f0cb8c,#b87b49 58%,#614432); }
+.planet-return-cutscene .moon-enceladus { background:radial-gradient(circle at 30% 26%,#fff,#b9e8f4 58%,#687e9a); }
+.planet-return-cutscene .moon-rhea,.planet-return-cutscene .moon-mimas,.planet-return-cutscene .moon-titania,.planet-return-cutscene .moon-oberon { background:radial-gradient(circle at 30% 26%,#e0d9ce,#9b948b 58%,#555766); }
+.planet-return-cutscene .moon-triton { background:radial-gradient(circle at 30% 26%,#f0e2d4,#ad9990 58%,#55596b); }
+.planet-return-cutscene .moon-charon { background:radial-gradient(circle at 30% 26%,#e6d4bd,#aa907b 58%,#574d58); }
+.planet-return-cutscene .moon-haumea-moon,.planet-return-cutscene .moon-dysnomia { background:radial-gradient(circle at 30% 26%,#e2ddcf,#a39e92 58%,#5a5a62); }
+.planet-return-cutscene .moon-makemake-moon { background:radial-gradient(circle at 30% 26%,#d8c6b3,#9a7863 58%,#564650); }
+.planet-return-cutscene .cutscene-moon-orbit:nth-child(even) .cutscene-moon { width:11px; height:11px; }
+
+.return-cutscene-copy {
+  position:absolute;
+  z-index:3;
+  left:7%;
+  bottom:9%;
+  display:flex;
+  flex-direction:column;
+  opacity:0;
+  transform:translateY(14px);
+}
+
+.planet-return-cutscene.active .return-cutscene-copy {
+  animation:returnCopyReveal .5s .35s ease-out forwards;
+}
+
+.return-cutscene-copy > span {
+  color:#90d8ff;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+}
+
+.return-cutscene-copy strong {
+  margin:8px 0 4px;
+  font:800 clamp(32px,5vw,58px)/1 "Manrope",sans-serif;
+  letter-spacing:-.05em;
+}
+
+.return-cutscene-copy p {
+  margin:8px 0 0;
+  color:rgba(223,238,255,.58);
+  font-size:11px;
+}
+
+@keyframes returnCutsceneReveal {
+  from { opacity:0; transform:scale(.97); }
+  to { opacity:1; transform:scale(1); }
+}
+
+@keyframes returnStreaks {
+  20% { opacity:.62; }
+  100% { opacity:0; transform:scale(1.5); }
+}
+
+@keyframes returnWorldExit {
+  to { opacity:0; transform:scale(.12); }
+}
+
+@keyframes cutsceneMoonOrbit {
+  to { transform:translate(-50%,-50%) rotate(360deg); }
+}
+
+@keyframes returnCopyReveal {
+  to { opacity:1; transform:translateY(0); }
+}
+
+@media(max-width:700px) {
+  .return-cutscene-world { width:min(44vw,220px); }
+  .return-cutscene-copy { left:8%; bottom:11%; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .planet-return-cutscene.active { animation-duration:.05s; }
+  .detail-planet::before,
+  .planet-return-cutscene.active .return-cutscene-streaks,
+  .planet-return-cutscene.active .return-cutscene-copy,
+  .return-cutscene-world .return-cutscene-planet,
+  .return-cutscene-rings,
+  .planet-return-cutscene .cutscene-moon-orbit { animation-duration:.05s; }
+}
+
+:root { --ink:#f2f6ff; --paper:#081323; }
+body {
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 86% 4%,rgba(66,111,203,.2),transparent 34%),
+    radial-gradient(ellipse at 8% 68%,rgba(133,65,191,.12),transparent 36%),
+    linear-gradient(150deg,#07111f,#0b1528 55%,#11162d);
+}
+.detail-header { border-color:rgba(184,216,255,.13); }
+.detail-header p { color:rgba(207,224,255,.62); }
+.back-link { color:#e7f2ff; transition:color .25s ease; }
+.back-link:hover { color:#8edfff; }
+.back-link span { border-color:rgba(166,210,255,.25); }
+.planet-showcase {
+  background:
+    radial-gradient(circle at 50% 50%,rgba(57,114,186,.28) 0%,transparent 42%),
+    radial-gradient(circle at 50% 50%,#182c49 0%,#101d32 56%,#081323 100%);
+}
+.planet-showcase::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.44;
+  background-image:
+    radial-gradient(circle,rgba(233,245,255,.8) .7px,transparent 1px),
+    radial-gradient(circle,rgba(122,196,255,.72) .8px,transparent 1.2px);
+  background-size:79px 79px,137px 137px;
+  background-position:12px 9px,48px 67px;
+}
+.detail-copy h1 {
+  color:#f5f8ff;
+  text-shadow:0 10px 40px rgba(87,170,255,.15);
+}
+.type { color:#88d9ff; }
+.description { color:rgba(222,232,251,.7); }
+.facts-grid { border-color:rgba(173,208,255,.16); }
+.facts-grid div { border-color:rgba(173,208,255,.13); }
+.facts-grid dt { color:rgba(183,205,238,.56); }
+.facts-grid dd { color:#eff6ff; }
+.fact-banner {
+  color:#f2f7ff;
+  border-left-color:#77d6ff;
+  background:linear-gradient(105deg,rgba(47,104,161,.28),rgba(92,72,158,.2));
+  box-shadow:inset 0 1px rgba(255,255,255,.05);
+}
+.fact-banner p { color:rgba(226,237,255,.76); }
+.world-dossier {
+  padding:78px 8% 100px;
+  border-top:1px solid rgba(173,208,255,.1);
+  background:
+    radial-gradient(ellipse at 88% 0%,rgba(68,104,190,.13),transparent 38%),
+    linear-gradient(180deg,rgba(10,21,39,.2),rgba(7,15,29,.54));
+}
+.dossier-heading { max-width:650px; margin-bottom:30px; }
+.dossier-heading .type { margin:0 0 14px; }
+.dossier-heading h2 {
+  margin:0;
+  font:800 clamp(38px,5vw,62px)/1 "Manrope",sans-serif;
+  letter-spacing:-.06em;
+  color:#f5f8ff;
+}
+.dossier-heading > p:last-child { color:rgba(215,228,251,.62); font-size:13px; line-height:1.75; }
+.dossier-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+.dossier-card {
+  min-height:235px;
+  padding:25px 23px;
+  border:1px solid rgba(168,204,255,.14);
+  border-radius:8px;
+  background:linear-gradient(145deg,rgba(26,46,74,.76),rgba(12,21,40,.86));
+  box-shadow:inset 0 1px rgba(255,255,255,.04),0 18px 42px rgba(0,0,0,.14);
+}
+.dossier-card > span { color:#8fd7ff; font-size:9px; font-weight:800; letter-spacing:.14em; }
+.dossier-card h3 { margin:21px 0 10px; color:#f4f7ff; font:700 22px/1.1 "Manrope",sans-serif; letter-spacing:-.03em; }
+.dossier-card p { margin:0; color:rgba(220,232,252,.69); font-size:12px; line-height:1.75; }
+@media(max-width:900px) {
+  .dossier-grid { grid-template-columns:1fr; }
+  .dossier-card { min-height:0; }
+}
+@media(max-width:600px) {
+  .detail-header { padding:0 5%; }
+  .detail-copy { padding:44px 7%; }
+  .facts-grid div { padding-top:13px; padding-bottom:13px; }
+  .facts-grid dd { font-size:13px; }
+  .world-dossier { padding:58px 7% 72px; }
+}
+
+.detail-system-status {
+  position:absolute;
+  right:22%;
+  margin:0;
+  font-size:7px !important;
+  letter-spacing:.16em;
+}
+.detail-system-status i {
+  display:inline-block;
+  width:5px;
+  height:5px;
+  margin:0 5px 1px;
+  border-radius:50%;
+  background:#73d8ff;
+  box-shadow:0 0 9px rgba(115,216,255,.9);
+}
+.showcase-grid {
+  position:absolute;
+  z-index:1;
+  inset:0;
+  opacity:.18;
+  background-image:
+    linear-gradient(rgba(165,215,255,.18) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(165,215,255,.18) 1px,transparent 1px);
+  background-size:72px 72px;
+  mask-image:radial-gradient(circle at center,#000,transparent 72%);
+}
+.showcase-target {
+  position:absolute;
+  z-index:3;
+  width:min(510px,72%);
+  aspect-ratio:1;
+  border:1px solid rgba(156,216,255,.12);
+  border-radius:50%;
+  pointer-events:none;
+}
+.showcase-target::before,
+.showcase-target::after {
+  content:"";
+  position:absolute;
+  width:34px;
+  height:34px;
+  top:50%;
+  left:-17px;
+  border-top:1px solid rgba(173,224,255,.48);
+  border-left:1px solid rgba(173,224,255,.48);
+  transform:translateY(-50%) rotate(-45deg);
+}
+.showcase-target::after {
+  left:auto;
+  right:-17px;
+  transform:translateY(-50%) rotate(135deg);
+}
+.showcase-target span {
+  position:absolute;
+  inset:13%;
+  border:1px dashed rgba(156,216,255,.1);
+  border-radius:50%;
+}
+.return-cockpit-frame {
+  position:absolute;
+  z-index:8;
+  inset:18px;
+  border:1px solid rgba(137,211,255,.08);
+  pointer-events:none;
+}
+.return-cockpit-frame span {
+  position:absolute;
+  width:52px;
+  height:52px;
+  border-color:rgba(159,221,255,.5);
+  border-style:solid;
+}
+.return-cockpit-frame span:nth-child(1) { top:-1px; left:-1px; border-width:1px 0 0 1px; }
+.return-cockpit-frame span:nth-child(2) { top:-1px; right:-1px; border-width:1px 1px 0 0; }
+.return-cockpit-frame span:nth-child(3) { bottom:-1px; left:-1px; border-width:0 0 1px 1px; }
+.return-cockpit-frame span:nth-child(4) { right:-1px; bottom:-1px; border-width:0 1px 1px 0; }
+.return-cockpit-frame div {
+  position:absolute;
+  left:24px;
+  bottom:24px;
+  color:rgba(175,220,255,.46);
+  font-size:7px;
+  font-weight:800;
+  letter-spacing:.16em;
+}
+@media(max-width:800px) {
+  .showcase-target { width:min(420px,84%); }
+}
+@media(max-width:1000px) {
+  .detail-system-status { display:none; }
+}
