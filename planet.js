@@ -292,7 +292,7 @@ const visual = document.getElementById('detailPlanet');
 visual.className = `detail-planet ${key.toLowerCase()}`;
 const detailRings = document.getElementById('rings');
 detailRings.className = cutsceneWorlds.ringedWorlds.has(key) ? `rings ${key.toLowerCase()}` : 'rings';
-detailRings.style.display = cutsceneWorlds.ringedWorlds.has(key) ? 'block' : 'none';
+detailRings.style.display = 'none';
 
 const exoplanetVisuals = {
   "Proxima Centauri b":"exoplanet-proxima",
@@ -312,6 +312,623 @@ visual.className = exoplanetVisual
     ? `detail-planet exoplanet-extra ${planet.visual}`
     : `detail-planet ${key.toLowerCase()}`;
 
+const planetCanvas = document.getElementById('planetCanvas');
+const gl = planetCanvas ? planetCanvas.getContext('webgl', {
+  alpha: true,
+  antialias: true,
+  premultipliedAlpha: false,
+  powerPreference: 'high-performance'
+}) : null;
+
+function createPlanetTexture(name) {
+  const textureCanvas = document.createElement('canvas');
+  textureCanvas.width = 512;
+  textureCanvas.height = 256;
+  const context = textureCanvas.getContext('2d');
+  const base = {
+    Mercury: ['#777873', '#b9b3a3', '#4b4d4d'],
+    Venus: ['#9e6345', '#d4b07a', '#f1cf96'],
+    Earth: ['#1d5f91', '#63a99e', '#b7c49a'],
+    Mars: ['#632b24', '#a94330', '#e2764e'],
+    Jupiter: ['#76604f', '#b77d60', '#ead8b8'],
+    Saturn: ['#67401f', '#c18b3f', '#f6d27f'],
+    Uranus: ['#3b7282', '#78bdc4', '#c8f1e9'],
+    Neptune: ['#122d65', '#28569f', '#5a95d5'],
+  };
+  const lower = name.toLowerCase();
+  const visualPalette = {
+    'exo-red': ['#542c27', '#b85e45', '#f1a16f'],
+    'exo-earth': ['#1d536c', '#559d85', '#b6d29a'],
+    'exo-gold': ['#704329', '#c88a42', '#f4d18a'],
+    'exo-ring': ['#4e534e', '#a29a78', '#e1d2a7'],
+    'exo-green': ['#304938', '#729c68', '#bad69a'],
+    'exo-blue': ['#203e68', '#4e8cae', '#a1d7e5'],
+    'exo-hot': ['#682c26', '#d46135', '#ffd080'],
+    'exo-purple': ['#363b59', '#77738e', '#c2b8c8']
+  };
+  const visualClass = Array.from(visual.classList).find((className) => visualPalette[className]);
+  let colors = visualPalette[visualClass] || base[name] || ['#59677a', '#8398b2', '#b7c5d4'];
+  const namedPalettes = {
+    Pluto: ['#563c40', '#b07b65', '#f0d7b8'],
+    Ceres: ['#414651', '#87877f', '#d1c9b8'],
+    Europa: ['#51465b', '#c8b99f', '#fff0d7'],
+    Titan: ['#614432', '#bb8049', '#f2cd91'],
+    Enceladus: ['#536984', '#a7d5e3', '#ffffff'],
+    Io: ['#853c3c', '#dc813f', '#ffe191'],
+    Haumea: ['#515b6d', '#bfc2c4', '#f3efe3'],
+    Makemake: ['#4c3a45', '#a36c58', '#d7b7a0'],
+    Eris: ['#555d6d', '#b8bec2', '#e6e3dc'],
+    Ganymede: ['#44434a', '#877968', '#dfcdb1'],
+    Callisto: ['#393b42', '#716657', '#c9b9a2'],
+    Triton: ['#54566a', '#9c8b83', '#e0d6ca'],
+    Phobos: ['#3c3434', '#786454', '#b49a7b'],
+    Deimos: ['#403a38', '#786953', '#b8a487'],
+    Charon: ['#504653', '#a18a77', '#ded0bc'],
+    Mimas: ['#656779', '#b8aa96', '#f0e5d0']
+  };
+  colors = namedPalettes[name] || colors;
+  if (lower.includes('sun')) colors = ['#8f351d', '#ef8a32', '#fff2a1'];
+
+  const gradient = context.createLinearGradient(0, 0, 0, 256);
+  gradient.addColorStop(0, colors[2]);
+  gradient.addColorStop(.5, colors[1]);
+  gradient.addColorStop(1, colors[0]);
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, 512, 256);
+
+  if (['Jupiter', 'Saturn', 'Neptune', 'Venus', 'Uranus'].includes(name)) {
+    for (let y = 0; y < 256; y += 7) {
+      const wave = Math.sin(y * .13) * 5;
+      const band = Math.sin(y * .19);
+      context.fillStyle = name === 'Saturn'
+        ? band > 0 ? 'rgba(255,230,165,.34)' : 'rgba(111,62,33,.25)'
+        : `rgba(255,235,205,${.04 + Math.abs(band) * .11})`;
+      context.fillRect(0, y + wave, 512, 3 + (y % 9));
+    }
+  }
+
+  if (name === 'Earth') {
+    context.fillStyle = '#64a66f';
+    context.beginPath();
+    context.ellipse(140, 100, 52, 75, -.35, 0, Math.PI * 2);
+    context.ellipse(310, 145, 70, 42, .25, 0, Math.PI * 2);
+    context.ellipse(390, 65, 32, 24, -.2, 0, Math.PI * 2);
+    context.fill();
+    context.fillStyle = 'rgba(255,255,255,.48)';
+    context.fillRect(80, 56, 150, 5);
+    context.fillRect(260, 175, 170, 4);
+  } else if (name === 'Jupiter') {
+    context.fillStyle = '#9d5142';
+    context.beginPath();
+    context.ellipse(360, 155, 42, 22, -.08, 0, Math.PI * 2);
+    context.fill();
+  } else if (name === 'Mars') {
+    context.fillStyle = 'rgba(69,39,32,.48)';
+    context.beginPath();
+    context.ellipse(180, 135, 48, 20, .18, 0, Math.PI * 2);
+    context.ellipse(360, 80, 28, 14, -.2, 0, Math.PI * 2);
+    context.fill();
+  } else if (name === 'Mercury' || name === 'Moon') {
+    context.fillStyle = 'rgba(55,55,55,.42)';
+    [[100,80,18],[240,155,26],[390,95,13],[330,210,16]].forEach(([x,y,r]) => {
+      context.beginPath();
+      context.arc(x,y,r,0,Math.PI*2);
+      context.fill();
+      context.strokeStyle = 'rgba(235,230,210,.22)';
+      context.stroke();
+    });
+  }
+
+  const image = context.getImageData(0, 0, 512, 256);
+  for (let i = 0; i < image.data.length; i += 4) {
+    const noise = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+    const shade = noise * 10 - 5;
+    image.data[i] = clamp(image.data[i] + shade, 0, 255);
+    image.data[i + 1] = clamp(image.data[i + 1] + shade, 0, 255);
+    image.data[i + 2] = clamp(image.data[i + 2] + shade, 0, 255);
+  }
+  context.putImageData(image, 0, 0);
+  return textureCanvas;
+}
+
+let renderSphere = null;
+
+if (gl && planetCanvas) {
+  const vertexSource = `
+    attribute vec3 aPosition;
+    attribute vec2 aUV;
+    uniform mat4 uProjection;
+    uniform mat4 uModelView;
+    uniform float uRingPass;
+    varying vec2 vUV;
+    varying vec3 vNormal;
+    varying float vRingRadius;
+    void main() {
+      vec4 viewPosition = uModelView * vec4(aPosition, 1.0);
+      gl_Position = uProjection * viewPosition;
+      vUV = aUV;
+      vRingRadius = aUV.x;
+      vNormal = normalize((uModelView * vec4(aPosition, 0.0)).xyz);
+    }
+  `;
+  const fragmentSource = `
+    precision mediump float;
+    varying vec2 vUV;
+    varying vec3 vNormal;
+    varying float vRingRadius;
+    uniform sampler2D uTexture;
+    uniform float uRingPass;
+    uniform vec3 uRingTint;
+    uniform float uRingOpacity;
+    void main() {
+      if (uRingPass > 0.5) {
+        float gapDistance = min(abs(vRingRadius - 1.28), min(abs(vRingRadius - 1.41), abs(vRingRadius - 1.53)));
+        float ringGap = smoothstep(0.003, 0.012, gapDistance);
+        float fineBands = 0.82 + 0.18 * sin(vRingRadius * 105.0);
+        float brightness = fineBands * mix(0.42, 1.08, ringGap);
+        float alpha = mix(0.08, 0.82, ringGap) * uRingOpacity;
+        gl_FragColor = vec4(uRingTint * brightness, alpha);
+        return;
+      }
+      vec3 normal = normalize(vNormal);
+      vec3 light = normalize(vec3(-0.45, 0.65, 0.85));
+      float diffuse = max(dot(normal, light), 0.0);
+      float rim = pow(1.0 - max(normal.z, 0.0), 2.2);
+      vec4 surface = texture2D(uTexture, vUV);
+      vec3 lit = surface.rgb * (0.3 + diffuse * 0.78);
+      lit += vec3(0.1, 0.24, 0.42) * rim * 0.16;
+      gl_FragColor = vec4(pow(max(lit, vec3(0.0)), vec3(0.96)), 1.0);
+    }
+  `;
+
+  function compileShader(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      throw new Error(gl.getShaderInfoLog(shader) || 'Unable to compile WebGL shader');
+    }
+    return shader;
+  }
+
+  try {
+    const vertexShader = compileShader(gl.VERTEX_SHADER, vertexSource);
+    const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
+    const program = gl.createProgram();
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      throw new Error(gl.getProgramInfoLog(program) || 'Unable to link WebGL program');
+    }
+    gl.useProgram(program);
+
+    const latitudeSegments = 96;
+    const longitudeSegments = 96;
+    const positions = [];
+    const uv = [];
+    const indices = [];
+
+    for (let latitude = 0; latitude <= latitudeSegments; latitude++) {
+      const phi = latitude * Math.PI / latitudeSegments;
+      for (let longitude = 0; longitude <= longitudeSegments; longitude++) {
+        const theta = longitude * Math.PI * 2 / longitudeSegments;
+        const x = Math.sin(phi) * Math.cos(theta);
+        const y = Math.cos(phi);
+        const z = Math.sin(phi) * Math.sin(theta);
+        positions.push(x, y, z);
+        uv.push(longitude / longitudeSegments, 1 - latitude / latitudeSegments);
+      }
+    }
+
+    for (let latitude = 0; latitude < latitudeSegments; latitude++) {
+      for (let longitude = 0; longitude < longitudeSegments; longitude++) {
+        const first = latitude * (longitudeSegments + 1) + longitude;
+        const second = first + longitudeSegments + 1;
+        indices.push(first, first + 1, second, second, first + 1, second + 1);
+      }
+    }
+
+    const positionBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+    const positionLocation = gl.getAttribLocation(program, 'aPosition');
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 0, 0);
+
+    const uvBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, uvBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
+    const uvLocation = gl.getAttribLocation(program, 'aUV');
+    gl.enableVertexAttribArray(uvLocation);
+    gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 0, 0);
+
+    const indexBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+    const texture = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, createPlanetTexture(key));
+
+    const projectionLocation = gl.getUniformLocation(program, 'uProjection');
+    const modelViewLocation = gl.getUniformLocation(program, 'uModelView');
+    const ringPassLocation = gl.getUniformLocation(program, 'uRingPass');
+    const ringTintLocation = gl.getUniformLocation(program, 'uRingTint');
+    const ringOpacityLocation = gl.getUniformLocation(program, 'uRingOpacity');
+    const hasRings = cutsceneWorlds.ringedWorlds.has(key);
+    const ringTints = {
+      Jupiter: [0.72, 0.62, 0.42],
+      Saturn: [0.96, 0.78, 0.48],
+      Uranus: [0.52, 0.76, 0.78],
+      Neptune: [0.42, 0.63, 0.9],
+      Haumea: [0.82, 0.88, 0.97]
+    };
+    const ringTint = ringTints[key] || [0.84, 0.78, 0.64];
+    const ringOpacities = { Jupiter: 0.42, Saturn: 0.95, Uranus: 0.58, Neptune: 0.4, Haumea: 0.82 };
+    const ringOpacity = ringOpacities[key] || 0.7;
+    let ringIndexCount = 0;
+    let ringPositionBuffer;
+    let ringUvBuffer;
+    let ringIndexBuffer;
+
+    if (hasRings) {
+      const segments = 192;
+      const radii = [1.12, 1.18, 1.24, 1.3, 1.36, 1.42, 1.48, 1.54, 1.6];
+      const ringPositions = [];
+      const ringUvs = [];
+      const ringIndices = [];
+      radii.forEach((radius) => {
+        for (let segment = 0; segment <= segments; segment++) {
+          const angle = segment / segments * Math.PI * 2;
+          ringPositions.push(Math.cos(angle) * radius, 0, Math.sin(angle) * radius);
+          ringUvs.push(radius, 0);
+        }
+      });
+      for (let band = 0; band < radii.length - 1; band++) {
+        const bandStart = band * (segments + 1);
+        const nextBand = bandStart + segments + 1;
+        for (let segment = 0; segment < segments; segment++) {
+          const inner = bandStart + segment;
+          const outer = nextBand + segment;
+          ringIndices.push(inner, outer, inner + 1, outer, outer + 1, inner + 1);
+        }
+      }
+
+      ringPositionBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, ringPositionBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(ringPositions), gl.STATIC_DRAW);
+      gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 0, 0);
+
+      ringUvBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, ringUvBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(ringUvs), gl.STATIC_DRAW);
+      gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 0, 0);
+
+      ringIndexBuffer = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ringIndexBuffer);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ringIndices), gl.STATIC_DRAW);
+      ringIndexCount = ringIndices.length;
+    }
+
+    function perspective(fieldOfView, aspect, near, far) {
+      const f = 1 / Math.tan(fieldOfView / 2);
+      const range = 1 / (near - far);
+      return new Float32Array([
+        f / aspect, 0, 0, 0,
+        0, f, 0, 0,
+        0, 0, (near + far) * range, -1,
+        0, 0, near * far * range * 2, 0
+      ]);
+    }
+
+    function identity() {
+      return new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,-3.05,1]);
+    }
+
+    function multiply(a, b) {
+      const result = new Float32Array(16);
+      for (let column = 0; column < 4; column++) {
+        for (let row = 0; row < 4; row++) {
+          result[column * 4 + row] =
+            a[row] * b[column * 4] +
+            a[4 + row] * b[column * 4 + 1] +
+            a[8 + row] * b[column * 4 + 2] +
+            a[12 + row] * b[column * 4 + 3];
+        }
+      }
+      return result;
+    }
+
+    function rotationX(angle) {
+      const c = Math.cos(angle);
+      const s = Math.sin(angle);
+      return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]);
+    }
+
+    function rotationY(angle) {
+      const c = Math.cos(angle);
+      const s = Math.sin(angle);
+      return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]);
+    }
+
+    function rotationZ(angle) {
+      const c = Math.cos(angle);
+      const s = Math.sin(angle);
+      return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]);
+    }
+
+    function scaleMatrix(scale) {
+      return new Float32Array([scale,0,0,0, 0,scale,0,0, 0,0,scale,0, 0,0,0,1]);
+    }
+
+    renderSphere = function (xDegrees, yDegrees, sphereZoom) {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(1, Math.round(planetCanvas.clientWidth * pixelRatio));
+      const height = Math.max(1, Math.round(planetCanvas.clientHeight * pixelRatio));
+      if (planetCanvas.width !== width || planetCanvas.height !== height) {
+        planetCanvas.width = width;
+        planetCanvas.height = height;
+      }
+      gl.viewport(0, 0, width, height);
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.CULL_FACE);
+      gl.cullFace(gl.BACK);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      let modelView = identity();
+      modelView = multiply(modelView, rotationY(yDegrees * Math.PI / 180));
+      modelView = multiply(modelView, rotationX(xDegrees * Math.PI / 180));
+      modelView = multiply(modelView, scaleMatrix(.575 * sphereZoom));
+
+      gl.uniformMatrix4fv(projectionLocation, false, perspective(38 * Math.PI / 180, 1, 0.1, 100));
+      gl.uniform1f(ringPassLocation, 0);
+      gl.disable(gl.BLEND);
+      gl.enable(gl.CULL_FACE);
+      gl.uniformMatrix4fv(modelViewLocation, false, modelView);
+      gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+      gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, uvBuffer);
+      gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
+      gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+
+      if (hasRings) {
+        let ringModelView = identity();
+        ringModelView = multiply(ringModelView, rotationY(yDegrees * Math.PI / 180));
+        ringModelView = multiply(ringModelView, rotationX(xDegrees * Math.PI / 180));
+        ringModelView = multiply(ringModelView, rotationX(20 * Math.PI / 180));
+        ringModelView = multiply(ringModelView, rotationZ(-12 * Math.PI / 180));
+        ringModelView = multiply(ringModelView, scaleMatrix(.575 * sphereZoom));
+
+        gl.uniformMatrix4fv(modelViewLocation, false, ringModelView);
+        gl.uniform1f(ringPassLocation, 1);
+        gl.uniform3fv(ringTintLocation, new Float32Array(ringTint));
+        gl.uniform1f(ringOpacityLocation, ringOpacity);
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.disable(gl.CULL_FACE);
+        gl.depthMask(false);
+        gl.bindBuffer(gl.ARRAY_BUFFER, ringPositionBuffer);
+        gl.vertexAttribPointer(positionLocation, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, ringUvBuffer);
+        gl.vertexAttribPointer(uvLocation, 2, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ringIndexBuffer);
+        gl.drawElements(gl.TRIANGLES, ringIndexCount, gl.UNSIGNED_SHORT, 0);
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+        gl.enable(gl.CULL_FACE);
+        gl.uniform1f(ringPassLocation, 0);
+      }
+    };
+    visual.classList.add('webgl-ready');
+  } catch (error) {
+    console.error('WebGL planet rendering failed; showing the CSS illustration instead.', error);
+    planetCanvas.style.display = 'none';
+  }
+}
+
+const showcase = visual.closest('.planet-showcase');
+const resetButton = document.getElementById('planetResetButton');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+let rotateX = 0;
+let rotateY = 0;
+let zoom = 1;
+let velocityX = 0;
+let velocityY = 0;
+let dragging = false;
+let lastPointerX = 0;
+let lastPointerY = 0;
+let lastPointerTime = 0;
+let animationFrame = 0;
+const pointers = new Map();
+let pinchDistance = 0;
+let pinchZoom = 1;
+
+function clamp(value, minimum, maximum) {
+  return Math.min(maximum, Math.max(minimum, value));
+}
+
+function renderPlanet() {
+  if (renderSphere) {
+    visual.style.transform = `scale(${zoom.toFixed(3)})`;
+    renderSphere(rotateX, rotateY, 1);
+  } else {
+    visual.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(${zoom.toFixed(3)})`;
+  }
+}
+
+function stopMomentum() {
+  if (animationFrame) {
+    window.cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+  }
+}
+
+function startInertia() {
+  if (reduceMotion.matches) return;
+  stopMomentum();
+
+  function tick() {
+    if (dragging) {
+      animationFrame = 0;
+      return;
+    }
+
+    if (Math.abs(velocityX) > 0.01 || Math.abs(velocityY) > 0.01) {
+      rotateX = clamp(rotateX - velocityX, -75, 75);
+      rotateY += velocityY;
+      velocityX *= 0.94;
+      velocityY *= 0.94;
+      renderPlanet();
+      animationFrame = window.requestAnimationFrame(tick);
+    } else if (!showcase.matches(':hover') && Math.abs(zoom - 1) < 0.001) {
+      rotateY += 0.015;
+      renderPlanet();
+      animationFrame = window.requestAnimationFrame(tick);
+    } else {
+      animationFrame = 0;
+    }
+  }
+
+  animationFrame = window.requestAnimationFrame(tick);
+}
+
+function pointerDistance() {
+  const [first, second] = Array.from(pointers.values());
+  if (!first || !second) return 0;
+  return Math.hypot(second.x - first.x, second.y - first.y);
+}
+
+visual.addEventListener('pointerdown', (event) => {
+  if (event.pointerType === 'mouse' && event.button !== 0) return;
+  stopMomentum();
+  dragging = true;
+  visual.classList.add('dragging');
+  showcase.classList.add('is-dragging');
+  visual.setPointerCapture(event.pointerId);
+  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+  if (pointers.size === 1) {
+    lastPointerX = event.clientX;
+    lastPointerY = event.clientY;
+    lastPointerTime = performance.now();
+  } else if (pointers.size === 2) {
+    velocityX = 0;
+    velocityY = 0;
+    pinchDistance = pointerDistance();
+    pinchZoom = zoom;
+  }
+});
+
+visual.addEventListener('pointermove', (event) => {
+  if (!pointers.has(event.pointerId)) return;
+  pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+  if (pointers.size === 2) {
+    const distance = pointerDistance();
+    if (pinchDistance > 0) {
+      zoom = clamp(pinchZoom * (distance / pinchDistance), 0.72, 1.55);
+      renderPlanet();
+    }
+    return;
+  }
+
+  if (!dragging) return;
+  const now = performance.now();
+  const deltaX = event.clientX - lastPointerX;
+  const deltaY = event.clientY - lastPointerY;
+  const elapsed = Math.max(8, now - lastPointerTime);
+
+  rotateY += deltaX * 0.55;
+  rotateX = clamp(rotateX - deltaY * 0.45, -75, 75);
+  velocityY = (deltaX * 0.55) / elapsed * 16;
+  velocityX = (deltaY * 0.45) / elapsed * 16;
+
+  lastPointerX = event.clientX;
+  lastPointerY = event.clientY;
+  lastPointerTime = now;
+  renderPlanet();
+});
+
+function releasePointer(event) {
+  pointers.delete(event.pointerId);
+  if (pointers.size === 0) {
+    dragging = false;
+    visual.classList.remove('dragging');
+    showcase.classList.remove('is-dragging');
+    startInertia();
+  } else if (pointers.size === 1) {
+    const [remainingPointer] = pointers.values();
+    lastPointerX = remainingPointer.x;
+    lastPointerY = remainingPointer.y;
+    lastPointerTime = performance.now();
+    velocityX = 0;
+    velocityY = 0;
+    pinchDistance = 0;
+  }
+}
+
+visual.addEventListener('pointerup', releasePointer);
+visual.addEventListener('pointercancel', releasePointer);
+
+visual.addEventListener('wheel', (event) => {
+  event.preventDefault();
+  stopMomentum();
+  zoom = clamp(zoom - event.deltaY * 0.001, 0.72, 1.55);
+  renderPlanet();
+  window.clearTimeout(visual.zoomTimer);
+  visual.zoomTimer = window.setTimeout(startInertia, 500);
+}, { passive: false });
+
+visual.addEventListener('dblclick', () => {
+  rotateX = 0;
+  rotateY = 0;
+  zoom = 1;
+  velocityX = 0;
+  velocityY = 0;
+  renderPlanet();
+});
+
+resetButton.addEventListener('click', () => {
+  stopMomentum();
+  rotateX = 0;
+  rotateY = 0;
+  zoom = 1;
+  velocityX = 0;
+  velocityY = 0;
+  renderPlanet();
+});
+
+visual.addEventListener('keydown', (event) => {
+  const step = event.shiftKey ? 10 : 4;
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '=', '-', '0'].includes(event.key)) return;
+  event.preventDefault();
+  stopMomentum();
+  if (event.key === 'ArrowLeft') rotateY -= step;
+  if (event.key === 'ArrowRight') rotateY += step;
+  if (event.key === 'ArrowUp') rotateX = clamp(rotateX - step, -75, 75);
+  if (event.key === 'ArrowDown') rotateX = clamp(rotateX + step, -75, 75);
+  if (event.key === '+' || event.key === '=') zoom = clamp(zoom + 0.08, 0.72, 1.55);
+  if (event.key === '-') zoom = clamp(zoom - 0.08, 0.72, 1.55);
+  if (event.key === '0') { rotateX = 0; rotateY = 0; zoom = 1; }
+  renderPlanet();
+});
+
+visual.tabIndex = 0;
+visual.setAttribute('role', 'application');
+visual.setAttribute('aria-label', `${key}. 3D planet. Drag or use arrow keys to rotate; use plus and minus keys to zoom.`);
+renderPlanet();
+
+window.addEventListener('resize', renderPlanet, { passive: true });
+
 const isExoplanet = Boolean(exoplanetVisual || planet.visual);
 document.getElementById('backLink').href = isExoplanet ? 'index.html#beyond' : 'index.html#planets';
 document.getElementById('backText').textContent = isExoplanet ? 'Back to exoplanets' : 'Back to planets';
@@ -327,6 +944,7 @@ document.getElementById('backLink').addEventListener('click', (event) => {
 
   const returnPlanet = visual.cloneNode(false);
   returnPlanet.removeAttribute('id');
+  returnPlanet.classList.remove('webgl-ready');
   returnPlanet.classList.add('return-cutscene-planet');
   returnCutsceneWorld.replaceChildren(returnPlanet);
 

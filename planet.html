@@ -30,8 +30,17 @@
         <div class="showcase-grid" aria-hidden="true"></div>
         <div class="showcase-target" aria-hidden="true"><span></span></div>
         <div class="rings" id="rings"></div>
-        <div class="detail-planet" id="detailPlanet"></div>
-        <p class="planet-art-note">Original digital illustration · not to scale</p>
+        <div class="detail-planet" id="detailPlanet">
+          <canvas id="planetCanvas" aria-hidden="true"></canvas>
+        </div>
+        <div class="planet-interaction-hint" aria-live="polite">
+          <span class="drag-icon" aria-hidden="true">↔</span>
+          <span><strong>3D</strong> · Drag to rotate · pinch or scroll to zoom</span>
+        </div>
+        <button class="planet-reset-button" id="planetResetButton" type="button" aria-label="Reset planet view">
+          Reset view
+        </button>
+        <p class="planet-art-note">Interactive 3D render · not to scale</p>
       </div>
 
       <div class="detail-copy">
