@@ -238,7 +238,9 @@ document.addEventListener('pointermove', (event) => {
   });
 }, { passive: true });
 
-const revealTargets = document.querySelectorAll('.section-heading, .beyond-heading, .gallery-heading');
+const revealTargets = document.querySelectorAll(
+  '.section-heading, .beyond-heading, .gallery-heading, .planet-card, .celestial-card, .exoplanet-card, .giant-world, .timeline-stop, .gallery-card'
+);
 revealTargets.forEach((element) => element.classList.add('reveal'));
 
 const revealObserver = new IntersectionObserver((entries) => {
@@ -251,7 +253,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 
 revealTargets.forEach((element, index) => {
-  element.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+  element.style.transitionDelay = `${index % 5 * 70}ms`;
   revealObserver.observe(element);
 });
 
@@ -263,6 +265,21 @@ const ambientMotionObserver = new IntersectionObserver((entries) => {
 }, { rootMargin: '100px' });
 
 ambientMotionTargets.forEach((element) => ambientMotionObserver.observe(element));
+
+const sectionTransitionTargets = document.querySelectorAll(
+  '.planet-section, .moon-worlds, .beyond-section, .mission-log-section, .gallery-section, .mission-section'
+);
+sectionTransitionTargets.forEach((element) => element.classList.add('section-transition'));
+
+const sectionTransitionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('section-visible');
+    sectionTransitionObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.01, rootMargin: '0px 0px -8% 0px' });
+
+sectionTransitionTargets.forEach((element) => sectionTransitionObserver.observe(element));
 
 document.addEventListener('visibilitychange', () => {
   document.body.classList.toggle('page-hidden', document.hidden);
